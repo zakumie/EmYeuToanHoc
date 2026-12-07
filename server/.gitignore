@@ -1,0 +1,87 @@
+# ==========================================
+# Hệ điều hành (OS generated files)
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Trình soạn thảo & IDE (Editors & IDEs)
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# Biến môi trường & Bảo mật (Secrets & Env)
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets.json
+
+# ==========================================
+# Logs & Dữ liệu tạm (Logs & Temp)
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ==========================================
+# Node.js / JavaScript / TypeScript
+# ==========================================
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+.eslintcache
+.parcel-cache/
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# ==========================================
+# Java / Android / C#
+# ==========================================
+*.class
+*.jar
+*.war
+target/
+.gradle/
+bin/
+obj/
