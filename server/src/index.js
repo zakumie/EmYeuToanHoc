@@ -5,6 +5,8 @@ import cors from 'cors';
 import { initDatabase, queryAll, runSql } from './db.js';
 import { generateWithAI } from './aiService.js';
 import { loginHandler, meHandler, requireAdmin, isAdminRequest } from './auth.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -14,13 +16,22 @@ const positiveNumber = (value, fallback) => {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 };
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 
 await initDatabase(process.env.DB_PATH || './data/toantuduy.sqlite');
 
-app.get('/', (req, res) => {
-  res.json({ name: 'Toán Tư Duy API', health: '/api/health', frontend: 'http://localhost:5173' });
+// app.get('/', (req, res) => {
+//   res.json({ name: 'Toán Tư Duy API', health: '/api/health', frontend: 'http://localhost:5173' });
+// });
+
+app.get('/api', (req, res) => {
+  res.json({
+    name: 'Toán Tư Duy API'
+  });
 });
 
 app.post('/api/auth/login', loginHandler);
@@ -224,6 +235,12 @@ app.post('/api/history', (req, res) => {
 app.use((err, req, res, next) => {
   console.error('Unhandled Express error:', err);
   return res.status(500).json({ ok: false, error: 'Lỗi nội bộ máy chủ.' });
+});
+
+app.use(express.static(path.join(process.cwd(), 'dist')));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'dist', 'index.html'));
 });
 
 app.listen(PORT, () => {
