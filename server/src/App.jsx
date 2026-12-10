@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import mammoth from 'mammoth';
+import { apiUrl } from './api.js';
 
 const LOCAL_FALLBACK_KEY = 'toan-tu-duy-lop-3-fallback-v2';
 const ADMIN_TOKEN_KEY = 'toan-tu-duy-lop-3-admin-token';
@@ -232,7 +233,7 @@ export default function App() {
     setLoggingIn(true);
     setLoginError('');
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginForm)
@@ -267,10 +268,10 @@ export default function App() {
   async function refreshAll() {
     try {
       const [hRes, mRes, qRes, histRes] = await Promise.all([
-        fetch('/api/health'),
-        fetch('/api/meta'),
-        fetch('/api/questions'),
-        fetch('/api/history', {
+        fetch(apiUrl('/api/health')),
+        fetch(apiUrl('/api/meta')),
+        fetch(apiUrl('/api/questions')),
+        fetch(apiUrl('/api/history'), {
           headers: getAdminToken() ? { Authorization: `Bearer ${getAdminToken()}` } : {}
         })
       ]);
@@ -323,7 +324,7 @@ export default function App() {
   useEffect(() => {
     refreshAll();
     if (getAdminToken()) {
-      fetch('/api/auth/me', { headers: { Authorization: `Bearer ${getAdminToken()}` } })
+      fetch(apiUrl('/api/auth/me'), { headers: { Authorization: `Bearer ${getAdminToken()}` } })
         .then((res) => {
           if (res.status === 401) logoutAdmin();
         })
@@ -402,7 +403,7 @@ export default function App() {
     e.preventDefault();
     setGeneratingAI(true);
     try {
-      const res = await authFetch('/api/generate', {
+      const res = await authFetch(apiUrl('/api/generate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(aiForm)
@@ -455,7 +456,7 @@ export default function App() {
     }
 
     try {
-      const res = await authFetch('/api/questions/batch', {
+      const res = await authFetch(apiUrl('/api/questions/batch'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questions: valid, source_provider: reviewSource })
@@ -497,7 +498,7 @@ export default function App() {
 
     try {
       if (editingId) {
-        const res = await authFetch(`/api/questions/${editingId}`, {
+        const res = await authFetch(apiUrl(`/api/questions/${editingId}`), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -505,7 +506,7 @@ export default function App() {
         if (!res.ok) throw new Error('Cập nhật thất bại.');
         setToast('Đã cập nhật câu hỏi.');
       } else {
-        const res = await authFetch('/api/questions/batch', {
+        const res = await authFetch(apiUrl('/api/questions/batch'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ questions: [payload], source_provider: 'manual' })
@@ -530,7 +531,7 @@ export default function App() {
       setToast('Đã xóa câu hỏi.');
       return;
     }
-    const res = await authFetch(`/api/questions/${id}`, { method: 'DELETE' });
+    const res = await authFetch(apiUrl(`/api/questions/${id}`), { method: 'DELETE' });
     if (res.ok) {
       await refreshAll();
       setToast('Đã xóa câu hỏi.');
@@ -654,7 +655,7 @@ export default function App() {
     }
 
     try {
-      await fetch('/api/history', {
+      await fetch(apiUrl('/api/history'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
